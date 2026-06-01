@@ -1,0 +1,99 @@
+/* تظبيط السكرول بار */
+html { scroll-behavior: smooth; }
+::-webkit-scrollbar { width: 12px; }
+::-webkit-scrollbar-track { background: #f1f5f9; }
+::-webkit-scrollbar-thumb { background: #0284c7; border-radius: 6px; border: 3px solid #f1f5f9; }
+::-webkit-scrollbar-thumb:hover { background: #0369a1; }
+
+/* الانميشن بتاعة الدخول */
+.reveal { opacity: 0; transform: translateY(40px); transition: all 0.9s cubic-bezier(0.5, 0, 0, 1); }
+.reveal.active { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+
+/* ستايل الكروت الهندسية */
+.tech-card {
+    transition: all 0.4s ease;
+    position: relative;
+    background: #fff;
+    z-index: 1;
+}
+.tech-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #0ea5e9, #0284c7);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s ease;
+    z-index: 2;
+}
+.tech-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px -10px rgba(2, 132, 199, 0.15);
+    border-color: #bae6fd;
+}
+.tech-card:hover::before { transform: scaleX(1); }
+
+.tech-icon-bg {
+    background-image: radial-gradient(circle at center, #f0f9ff 0%, #fff 70%);
+}
+
+.spec-table w-full { border-collapse: separate; border-spacing: 0; }
+.spec-table tr:not(:last-child) td { border-bottom: 1px dashed #e2e8f0; }
+
+/* استايلات الويزارد */
+.step-indicator { transition: all 0.3s ease; }
+.step-active { background-color: #0284c7; color: white; border-color: #0284c7; }
+.step-completed { background-color: #10b981; color: white; border-color: #10b981; }
+.step-inactive { background-color: white; color: #94a3b8; border-color: #cbd5e1; }
+
+.wizard-panel { display: none; animation: fadeInRight 0.5s ease forwards; }
+.wizard-panel.active { display: block; }
+@keyframes fadeInRight {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+.bg-grid-pattern {
+    background-size: 40px 40px;
+    background-image: linear-gradient(to right, rgba(2, 132, 199, 0.05) 1px, transparent 1px),
+                      linear-gradient(to bottom, rgba(2, 132, 199, 0.05) 1px, transparent 1px);
+}
+
+/* ستايل التايم لاين العربي */
+.timeline-container::after {
+    content: '';
+    position: absolute;
+    width: 4px;
+    background-color: #e2e8f0;
+    top: 0; bottom: 0; right: 50%;
+    margin-right: -2px;
+}
+.timeline-item { position: relative; background-color: inherit; width: 50%; }
+.right-timeline { right: 0; padding-left: 50px; }
+.right-timeline::after {
+    content: ''; position: absolute; width: 24px; height: 24px;
+    left: -12px; background-color: white; border: 4px solid #0284c7;
+    top: 24px; border-radius: 50%; z-index: 1;
+}
+.left-timeline { right: 50%; padding-right: 50px; }
+.left-timeline::after {
+    content: ''; position: absolute; width: 24px; height: 24px;
+    right: -12px; background-color: white; border: 4px solid #0284c7;
+    top: 24px; border-radius: 50%; z-index: 1;
+}
+@media screen and (max-width: 768px) {
+    .timeline-container::after { right: 31px; }
+    .timeline-item { width: 100%; padding-right: 80px; padding-left: 25px; }
+    .timeline-item::after { right: 19px; top: 24px; }
+    .left-timeline { right: 0; }
+}
+
+.filter-btn.active {
+    background-color: #0284c7; color: white; border-color: #0284c7;
+}
+.product-item { transition: all 0.4s ease; }
+.product-item.hidden-item { opacity: 0; transform: scale(0.9); display: none; }

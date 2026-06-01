@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كيمياء نجد - النظام المتكامل لتوريد الخامات</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Cairo', 'sans-serif'] },
+                    colors: {
+                        brand: { 
+                            50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc', 
+                            400: '#38bdf8', 500: '#0ea5e9', 600: '#0284c7', 700: '#0369a1', 
+                            800: '#075985', 900: '#0c4a6e' 
+                        },
+                        tech: { gray: '#1e293b', light: '#f8fafc', border: '#e2e8f0' }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="selection:text-white bg-tech-light text-tech-gray antialiased selection:bg-brand-500">
+
+    <header id="main-nav" class="bg-white/90 border-b shadow-sm transition-all fixed duration-300 w-full z-50 border-gray-100 backdrop-blur-lg">
+        <div class="px-4 mx-auto sm:px-6 max-w-7xl lg:px-8">
+            <div class="flex items-center h-24 justify-between">
+                
+                <a href="#" class="gap-4 flex items-center group">
+                    <div class="p-1 overflow-hidden relative shadow-sm border rounded-lg bg-white border-gray-100">
+                        <img src="https://i.postimg.cc/BbQr2XLq/kymya-njd.jpg" alt="كيمياء نجد" class="w-auto h-14 object-contain transition-transform group-hover:scale-105 duration-300">
+                    </div>
+                    <div>
+                        <h1 class="text-brand-900 font-black text-2xl leading-none tracking-tight">كيمياء نجد</h1>
+                        <span class="tracking-wider text-gray-500 text-xs font-bold">حلول البوليمرات الصناعية</span>
+                    </div>
+                </a>
+
+                <nav class="items-center space-x-reverse hidden lg:flex space-x-8">
+                    <a href="#home" class="font-bold text-gray-600 transition-colors text-sm hover:text-brand-600">الرئيسية</a>
+                    <a href="#specs" class="font-bold text-gray-600 transition-colors text-sm hover:text-brand-600">المواصفات الفنية</a>
+                    <a href="#process" class="font-bold text-gray-600 transition-colors text-sm hover:text-brand-600">آلية التوريد</a>
+                    <a href="#faq" class="font-bold text-gray-600 transition-colors text-sm hover:text-brand-600">الأسئلة الشائعة</a>
+                </nav>
+
+                <div class="gap-4 items-center hidden lg:flex">
+                    <div class="text-right">
+                        <div class="font-semibold text-gray-500 text-xs">المبيعات المباشرة</div>
+                        <div class="text-brand-700 font-black text-sm" dir="ltr" style="margin-top: -2px;">+966 50 057 8565</div>
+                    </div>
+                    <button onclick="openWizard()" class="py-3 px-6 text-white font-bold bg-brand-600 rounded-xl flex hover:-translate-y-0.5 transform items-center shadow-lg transition-all gap-2 shadow-brand-500/30 hover:bg-brand-700">
+                        <i class="fa-solid fa-file-signature"></i> تقديم طلب تسعير
+                    </button>
+                </div>
+
+                <button id="mobile-btn" class="p-2 text-2xl lg:hidden focus:outline-none hover:text-brand-600 text-gray-600">
+                    <i class="fa-solid fa-bars-staggered"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="w-full absolute border-t shadow-2xl bg-white hidden lg:hidden border-gray-100">
+            <div class="space-y-3 pt-4 px-4 pb-8">
+                <a href="#home" class="rounded-lg px-4 py-3 bg-gray-50 block font-bold text-brand-700">الرئيسية</a>
+                <a href="#specs" class="rounded-lg px-4 py-3 block hover:bg-gray-50 font-bold text-gray-700">المواصفات الفنية للخامات</a>
+                <a href="#process" class="rounded-lg px-4 py-3 block hover:bg-gray-50 font-bold text-gray-700">آلية التوريد</a>
+                <button onclick="openWizard()" class="bg-brand-600 px-4 py-4 rounded-lg w-full flex mt-6 justify-center items-center shadow-md font-bold text-white gap-2">
+                    <i class="fa-solid fa-file-signature"></i> تقديم طلب تسعير
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section id="home" class="bg-white overflow-hidden lg:pb-32 pt-40 relative pb-24 lg:pt-52">
+        <div class="bg-grid-pattern opacity-40 absolute inset-0 z-0"></div>
+        
+        <div class="w-[500px] h-[500px] bg-brand-50 blur-3xl absolute opacity-50 z-0 top-20 right-[-10%] rounded-full"></div>
+        <div class="w-[600px] h-[600px] bg-blue-50 blur-3xl absolute opacity-50 z-0 bottom-[-10%] left-[-10%] rounded-full"></div>
+
+        <div class="px-4 mx-auto max-w-7xl lg:px-8 relative sm:px-6 z-10">
+            <div class="gap-16 lg:grid-cols-2 grid items-center grid-cols-1">
+                
+                <div class="reveal text-right">
+                    <div class="px-4 py-2 border-brand-100 inline-flex font-bold text-brand-700 rounded-full gap-2 items-center bg-brand-50 border text-sm mb-8">
+                        <span class="w-2 h-2 animate-pulse rounded-full bg-green-500"></span>
+                        مخزون محدث وجاهز للتحميل
+                    </div>
+                    <h1 class="leading-relaxed mb-6 font-black text-gray-900 md:text-5xl lg:text-6xl text-4xl">
+                        النظام التقني لتوريد <br>
+                        <span class="bg-clip-text text-transparent bg-gradient-to-l from-brand-500 to-brand-800">البوليمرات الصناعية</span>
+                    </h1>
+                    <p class="max-w-xl text-lg leading-relaxed text-gray-600 mb-10">
+                        في "كيمياء نجد"، نقدم واجهة رقمية متقدمة للمصانع لاستعراض المواصفات الفنية للخامات (Data Sheets)، التحقق من توفر المخزون، وإصدار طلبات عروض الأسعار (RFQ) بشكل لحظي.
+                    </p>
+                    
+                    <div class="sm:flex-row flex flex-col gap-4">
+                        <button onclick="openWizard()" class="py-4 justify-center flex items-center px-8 transition-all gap-3 bg-brand-600 text-lg shadow-xl shadow-brand-500/20 hover:bg-brand-700 rounded-xl font-bold text-white">
+                            ابدأ طلب تسعيرة <i class="mt-1 fa-solid fa-arrow-left-long"></i>
+                        </button>
+                        <a href="#specs" class="py-4 justify-center flex border-2 text-gray-700 items-center px-8 transition-all gap-3 hover:border-brand-500 bg-white border-gray-200 hover:text-brand-600 rounded-xl font-bold text-lg">
+                            <i class="fa-solid fa-microscope text-brand-500"></i> تصفح المواصفات
+                        </a>
+                    </div>
+
+                    <div class="pt-8 border-gray-100 gap-6 grid grid-cols-3 mt-12 border-t">
+                        <div>
+                            <div class="mb-1 text-brand-600 text-2xl font-black">+<span class="counter" data-target="150">0</span></div>
+                            <div class="text-gray-500 text-xs font-bold">مصنع معتمد</div>
+                        </div>
+                        <div>
+                            <div class="mb-1 text-brand-600 text-2xl font-black">+<span class="counter" data-target="15">0</span></div>
+                            <div class="text-gray-500 text-xs font-bold">درجة كيميائية</div>
+                        </div>
+                        <div>
+                            <div class="mb-1 text-brand-600 text-2xl font-black"><span class="counter" data-target="100">0</span>%</div>
+                            <div class="text-gray-500 text-xs font-bold">مطابقة للمواصفات</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reveal-delay-2 hidden relative lg:block reveal">
+                    <div class="border relative shadow-2xl p-6 rounded-3xl bg-white border-gray-100 z-10">
+                        <div class="pb-4 items-center justify-between mb-6 flex border-b border-gray-100">
+                            <h3 class="text-gray-800 text-sm font-bold"><i class="fa-solid fa-server me-2 text-brand-500"></i> حركة المخزون (الأكثر طلباً)</h3>
+                            <span class="bg-green-100 py-1 text-green-700 px-2 font-bold rounded text-xs">متصل</span>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="p-4 items-center bg-gray-50 border rounded-xl justify-between flex border-gray-100">
+                                <div class="gap-4 flex items-center">
+                                    <div class="text-brand-600 w-10 flex h-10 bg-brand-100 font-black justify-center items-center rounded text-sm">HD</div>
+                                    <div>
+                                        <div class="text-gray-900 text-sm font-bold">HDPE 5502 - SABIC</div>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-green-600 font-black text-sm">متوفر</div>
+                                </div>
+                            </div>
+
+                            <div class="p-4 items-center bg-gray-50 border rounded-xl justify-between flex border-gray-100">
+                                <div class="gap-4 flex items-center">
+                                    <div class="text-indigo-600 w-10 flex h-10 bg-indigo-100 font-black justify-center items-center rounded text-sm">LL</div>
+                                    <div>
+                                        <div class="text-gray-900 text-sm font-bold">LLDPE 218 - SABIC</div>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-green-600 font-black text-sm">متوفر</div>
+                                </div>
+                            </div>
+
+                            <div class="p-4 items-center bg-gray-50 border rounded-xl justify-between flex border-gray-100 opacity-60">
+                                <div class="gap-4 flex items-center">
+                                    <div class="text-red-600 w-10 flex h-10 bg-red-100 font-black justify-center items-center rounded text-sm">LD</div>
+                                    <div>
+                                        <div class="text-gray-900 text-sm font-bold">LDPE 4024 - SABIC</div>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-red-500 font-black text-sm">نفد</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-3 text-center border-gray-100 mt-4 border-t">
+                            <a href="#specs" class="hover:text-brand-800 text-brand-600 font-bold transition-colors text-xs">
+                                عرض الكتالوج الكامل (5 خامات) <i class="fa-solid fa-arrow-down ms-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="w-full rotate-6 transform opacity-10 bg-brand-600 h-full blur-xl absolute z-0 -right-10 rounded-3xl top-10"></div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="specs" class="py-24 border-t relative bg-gray-50 border-gray-200">
+        <div class="px-4 mx-auto sm:px-6 max-w-7xl lg:px-8">
+            
+            <div class="mx-auto text-center reveal mb-12 max-w-3xl">
+                <span class="tracking-wider uppercase block text-brand-600 mb-2 font-bold text-sm">Technical Specifications</span>
+                <h2 class="mb-4 text-gray-900 font-black md:text-4xl text-3xl">البطاقات الفنية للخامات</h2>
+                <p class="text-gray-600 text-lg">استعرض الخصائص الفيزيائية والكيميائية بدقة لضمان اختيار الدرجة الأنسب لخطوط الإنتاج الخاصة بمصنعك.</p>
+            </div>
+
+            <div class="flex-wrap reveal-delay-1 justify-center gap-3 reveal flex mb-12">
+                <button class="py-2 px-6 active font-bold text-gray-600 border border-gray-300 filter-btn transition-colors rounded-full text-sm" data-filter="all">جميع الخامات</button>
+                <button class="py-2 px-6 hover:border-brand-500 font-bold text-gray-600 border border-gray-300 filter-btn transition-colors rounded-full text-sm" data-filter="hdpe">HDPE (عالي الكثافة)</button>
+                <button class="py-2 px-6 hover:border-brand-500 font-bold text-gray-600 border border-gray-300 filter-btn transition-colors rounded-full text-sm" data-filter="lldpe">LLDPE (خطي منخفض)</button>
+                <button class="py-2 px-6 hover:border-brand-500 font-bold text-gray-600 border border-gray-300 filter-btn transition-colors rounded-full text-sm" data-filter="film">Film Grades (أفلام)</button>
+            </div>
+
+            <div class="gap-8 lg:grid-cols-3 grid grid-cols-1 md:grid-cols-2" id="product-grid">
+                
+                <div class="border tech-card reveal-delay-1 border-gray-200 reveal overflow-hidden rounded-2xl product-item" data-category="hdpe">
+                    <div class="items-center tech-icon-bg flex border-gray-100 justify-between border-b p-6">
+                        <div class="w-16 shadow-sm border items-center text-brand-600 bg-white flex h-16 border-brand-100 text-3xl rounded-2xl justify-center">
+                            <i class="fa-solid fa-flask-vial"></i>
+                        </div>
+                        <div class="text-left">
+                            <span class="mb-1 text-gray-400 block tracking-widest font-black text-xs" dir="ltr">GRADE</span>
+                            <span class="text-gray-900 block font-black text-2xl" dir="ltr">HD 5502</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="items-center flex justify-between mb-4">
+                            <span class="px-3 py-1 font-bold text-brand-700 bg-brand-50 border border-brand-100 text-xs rounded">سابك (SABIC)</span>
+                            <span class="gap-1 items-center font-bold text-green-600 flex text-xs"><i class="text-[8px] fa-solid fa-circle"></i> متوفر</span>
+                        </div>
+                        <p class="text-gray-600 mb-6 h-16 text-sm">بولي إيثيلين عالي الكثافة. مصمم خصيصاً لعمليات القولبة بالنفخ (Blow Molding) للحاويات الكيميائية.</p>
+                        
+                        <div class="p-4 border mb-6 bg-gray-50 border-gray-100 rounded-lg">
+                            <h4 class="mb-3 text-gray-900 border-gray-200 font-bold pb-2 border-b text-xs">الخصائص الأساسية (Typical Values)</h4>
+                            <table class="w-full text-gray-600 spec-table text-xs" dir="ltr">
+                                <tbody>
+                                    <tr>
+                                        <td class="font-semibold py-2">Melt Flow Rate</td>
+                                        <td class="text-right py-2">0.35 g/10min</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="font-semibold py-2">Density</td>
+                                        <td class="text-right py-2">955 kg/m³</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="font-semibold py-2">Tensile Strength</td>
+                                        <td class="text-right py-2">28 MPa</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="gap-2 flex">
+                            <button onclick="openWizard('HDPE 5502 - SABIC')" class="flex-1 py-3 text-white font-bold bg-gray-900 transition-colors hover:bg-brand-600 rounded-lg text-sm">طلب تسعير</button>
+                            <button class="w-12 items-center flex border text-gray-600 justify-center bg-white border-gray-200 hover:text-brand-600 tooltip hover:bg-gray-50 rounded-lg" title="تحميل ملف المواصفات PDF">
+                                <i class="fa-solid fa-download"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="border tech-card reveal-delay-2 border-gray-200 reveal overflow-hidden rounded-2xl product-item" data-category="lldpe film">
+                    <div class="items-center tech-icon-bg flex border-gray-100 justify-between border-b p-6">
+                        <div class="w-16 shadow-sm border items-center text-indigo-600 bg-white flex h-16 border-indigo-100 text-3xl rounded-2xl justify-center">
+                            <i class="fa-solid fa-layer-group"></i>
+                        </div>
+                        <div class="text-left">
+                            <span class="mb-1 text-gray-400 block tracking-widest font-black text-xs" dir="ltr">GRADE</span>
+                            <span class="text-gray-900 block font-black text-2xl" dir="ltr">LLD 218</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="items-center flex justify-between mb-4">
+                            <span class="px-3 py-1 font-bold text-brand-700 bg-brand-50 border border-brand-100 text-xs rounded">سابك (SABIC)</span>
+                            <span class="gap-1 items-center font-bold text-green-600 flex text-xs"><i class="text-[8px] fa-solid fa-circle"></i> متوفر</span>
+                        </div>
+                        <p class="text-gray-600 mb-6 h-16 text-sm">بولي إيثيلين خطي منخفض الكثافة (Butene Comonomer). ممتاز لتطبيقات أفلام التغليف والأكياس الاستهلاكية.</p>
+                        
+                        <div class="p-4 border mb-6 bg-gray-50 border-gray-100 rounded-lg">
+                            <h4 class="mb-3 text-gray-900 border-gray-200 font-bold pb-2 border-b text-xs">الخصائص الأساسية (Typical Values)</h4>
+                            <table class="w-full text-gray-600 spec-table text-xs" dir="ltr">
+                                <tbody>
+                                    <tr>
+                                        <td class="font-semibold py-2">MFI (190°C/2.16kg)</td>
+                                        <td class="text-right py-2">2.0 g/10min</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="font-semibold py-2">Density</td>
+                                        <td class="text-right py-2">918 kg/m³</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="font-semibold py-2">Elmendorf Tear</td>
+                                        <td class="text-right py-2">High MD/TD</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="gap-2 flex">
+                            <button onclick="openWizard('LLDPE 218 - SABIC')" class="flex-1 py-3 text-white font-bold bg-gray-900 transition-colors hover:bg-brand-600 rounded-lg text-sm">طلب تسعير</button>
+                            <button class="w-12 items-center flex border text-gray-600 justify-center bg-white border-gray-200 hover:text-brand-600 hover:bg-gray-50 rounded-lg">
+                                <i class="fa-solid fa-download"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="border tech-card reveal-delay-3 border-gray-200 reveal overflow-hidden rounded-2xl product-item" data-category="hdpe film">
+                    <div class="items-center tech-icon-bg flex border-gray-100 justify-between border-b p-6">
+                        <div class="w-16 shadow-sm border items-center text-emerald-600 bg-white flex h-16 border-emerald-100 text-3xl rounded-2xl justify-center">
+                            <i class="fa-solid fa-recycle"></i>
+                        </div>
+                        <div class="text-left">
+                            <span class="mb-1 text-gray-400 block tracking-widest font-black text-xs" dir="ltr">GRADE</span>
+                            <span class="text-gray-900 block font-black text-2xl" dir="ltr">TR 144</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="items-center flex justify-between mb-4">
+                            <span class="px-3 py-1 font-bold text-gray-700 bg-gray-100 border border-gray-200 text-xs rounded">متعدد المصادر</span>
+                            <span class="gap-1 items-center font-bold text-yellow-600 flex text-xs"><i class="text-[8px] fa-solid fa-circle"></i> كمية محدودة</span>
+                        </div>
+                        <p class="text-gray-600 mb-6 h-16 text-sm">خامة بولي إيثيلين عالي الكثافة (Film Grade). مصممة لإنتاج أكياس التسوق عالية التحمل ذات السماكة الرقيقة.</p>
+                        
+                        <div class="p-4 border mb-6 bg-gray-50 border-gray-100 rounded-lg">
+                            <h4 class="mb-3 text-gray-900 border-gray-200 font-bold pb-2 border-b text-xs">الخصائص الأساسية (Typical Values)</h4>
+                            <table class="w-full text-gray-600 spec-table text-xs" dir="ltr">
+                                <tbody>
+                                    <tr>
+                                        <td class="font-semibold py-2">Melt Index</td>
+                                        <td class="text-right py-2">0.18 g/10min</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="font-semibold py-2">Density</td>
+                                        <td class="text-right py-2">948 kg/m³</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="font-semibold py-2">Film Thickness</td>
+                                        <td class="text-right py-2">Down to 10µm</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="gap-2 flex">
+                            <button onclick="openWizard('HDPE TR 144')" class="flex-1 py-3 text-white font-bold bg-gray-900 transition-colors hover:bg-brand-600 rounded-lg text-sm">طلب تسعير</button>
+                            <button class="w-12 items-center flex border text-gray-600 justify-center bg-white border-gray-200 hover:text-brand-600 hover:bg-gray-50 rounded-lg">
+                                <i class="fa-solid fa-download"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="border tech-card border-gray-200 reveal overflow-hidden rounded-2xl product-item" data-category="hdpe">
+                    <div class="items-center tech-icon-bg flex border-gray-100 justify-between border-b p-6">
+                        <div class="w-16 shadow-sm border items-center text-brand-600 bg-white flex h-16 border-brand-100 text-3xl rounded-2xl justify-center">
+                            <i class="fa-solid fa-pipe"></i>
+                        </div>
+                        <div class="text-left">
+                            <span class="mb-1 text-gray-400 block tracking-widest font-black text-xs" dir="ltr">GRADE</span>
+                            <span class="text-gray-900 block font-black text-2xl" dir="ltr">P6006</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="items-center flex justify-between mb-4">
+                            <span class="px-3 py-1 font-bold text-brand-700 bg-brand-50 border border-brand-100 text-xs rounded">سابك (SABIC)</span>
+                            <span class="gap-1 items-center font-bold text-green-600 flex text-xs"><i class="text-[8px] fa-solid fa-circle"></i> متوفر</span>
+                        </div>
+                        <p class="text-gray-600 mb-6 h-16 text-sm">بولي إيثيلين عالي الكثافة مخصص لتطبيقات سحب المواسير (Pipe Extrusion) عالية الضغط وتصنيف PE100.</p>
+                        
+                        <div class="p-4 border mb-6 bg-gray-50 border-gray-100 rounded-lg">
+                            <h4 class="mb-3 text-gray-900 border-gray-200 font-bold pb-2 border-b text-xs">الخصائص الأساسية (Typical Values)</h4>
+                            <table class="w-full text-gray-600 spec-table text-xs" dir="ltr">
+                                <tbody>
+                                    <tr>
+                                        <td class="font-semibold py-2">Melt Flow Rate</td>
+                                        <td class="text-right py-2">0.23 g/10min</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="font-semibold py-2">Density</td>
+                                        <td class="text-right py-2">959 kg/m³</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="font-semibold py-2">Carbon Black</td>
+                                        <td class="text-right py-2">≥ 2.0 %</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="gap-2 flex">
+                            <button onclick="openWizard('HDPE Pipe P6006')" class="flex-1 py-3 text-white font-bold bg-gray-900 transition-colors hover:bg-brand-600 rounded-lg text-sm">طلب تسعير</button>
+                            <button class="w-12 items-center flex border text-gray-600 justify-center bg-white border-gray-200 hover:text-brand-600 hover:bg-gray-50 rounded-lg">
+                                <i class="fa-solid fa-download"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="border tech-card border-gray-200 opacity-70 reveal overflow-hidden rounded-2xl product-item" data-category="lldpe">
+                    <div class="items-center bg-gray-100 flex border-gray-200 justify-between border-b p-6">
+                        <div class="w-16 border items-center text-gray-400 bg-white flex h-16 border-gray-200 text-3xl rounded-2xl justify-center">
+                            <i class="fa-solid fa-box-open"></i>
+                        </div>
+                        <div class="text-left">
+                            <span class="mb-1 text-gray-400 block tracking-widest font-black text-xs" dir="ltr">GRADE</span>
+                            <span class="text-gray-500 block font-black text-2xl" dir="ltr">LLD 118</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="items-center flex justify-between mb-4">
+                            <span class="px-3 py-1 font-bold text-brand-700 bg-brand-50 border border-brand-100 text-xs rounded">سابك (SABIC)</span>
+                            <span class="gap-1 items-center font-bold text-red-500 flex text-xs"><i class="fa-solid text-[10px] fa-circle-xmark"></i> غير متوفر حالياً</span>
+                        </div>
+                        <p class="text-gray-600 mb-6 h-16 text-sm">خامة بولي إيثيلين خطي بخصائص تدفق ممتازة. متوقفة مؤقتاً لحين وصول الشحنة القادمة للمستودعات.</p>
+                        
+                        <div class="p-4 border mb-6 bg-gray-50 border-gray-100 rounded-lg">
+                            <div class="py-4 text-center font-bold text-gray-400 text-xs">
+                                <i class="mb-2 fa-solid fa-lock text-lg"></i><br>البيانات الفنية غير متاحة حالياً
+                            </div>
+                        </div>
+
+                        <button onclick="openWizard('طلب إشعار توفر: LLD 118')" class="py-3 text-gray-700 w-full font-bold bg-white border transition-colors border-gray-300 hover:bg-gray-50 rounded-lg text-sm">أعلمني عند التوفر</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="process" class="py-24 border-t relative overflow-hidden bg-white border-gray-200">
+        <div class="px-4 mx-auto sm:px-6 max-w-7xl lg:px-8">
+            <div class="mx-auto text-center reveal mb-16 max-w-3xl">
+                <span class="tracking-wider uppercase block text-brand-600 mb-2 font-bold text-sm">Supply Chain Process</span>
+                <h2 class="mb-4 text-gray-900 font-black md:text-4xl text-3xl">كيف ندير دورتك التوريدية؟</h2>
+                <p class="text-gray-600 text-lg">نظام إداري ولوجستي محكم يضمن وصول الخامات لمصنعك بأمان وبدون مفاجآت.</p>
+            </div>
+
+            <div class="mx-auto max-w-4xl relative reveal-delay-1 timeline-container reveal">
+                
+                <div class="mb-12 right-timeline timeline-item">
+                    <div class="p-6 relative shadow-sm border bg-white border-gray-200 rounded-2xl hover:shadow-lg transition-shadow z-10">
+                        <div class="w-12 text-brand-600 mb-4 bg-brand-50 flex h-12 text-xl font-black rounded-xl items-center justify-center">1</div>
+                        <h3 class="mb-2 text-gray-900 font-bold text-xl">تقديم طلب عرض السعر (RFQ)</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed" style="margin-top: 5px;">يقوم المشتري بإرسال الكمية والخامة المطلوبة عبر منصتنا. يقوم النظام فوراً بربط الطلب بقسم المبيعات للتحقق من الرصيد.</p>
+                    </div>
+                </div>
+
+                <div class="mb-12 left-timeline timeline-item">
+                    <div class="p-6 relative shadow-sm border bg-white border-gray-200 rounded-2xl hover:shadow-lg transition-shadow z-10">
+                        <div class="w-12 text-brand-600 mb-4 bg-brand-50 flex h-12 text-xl font-black rounded-xl items-center justify-center">2</div>
+                        <h3 class="mb-2 text-gray-900 font-bold text-xl">تأكيد السعر وإصدار الفاتورة</h3>
+                        <p class="text-gray-600 leading-relaxed text-sm">يتم إرسال عرض سعر رسمي (Quotation) بناءً على أسعار البورصة الحالية. بعد تعميد المشتري، تُصدر الفاتورة المبدئية.</p>
+                    </div>
+                </div>
+
+                <div class="mb-12 right-timeline timeline-item">
+                    <div class="p-6 relative shadow-sm border bg-white border-gray-200 rounded-2xl hover:shadow-lg transition-shadow z-10">
+                        <div class="w-12 text-brand-600 mb-4 bg-brand-50 flex h-12 text-xl font-black rounded-xl items-center justify-center">3</div>
+                        <h3 class="mb-2 text-gray-900 font-bold text-xl">الجدولة وتجهيز الشحنة</h3>
+                        <p class="text-gray-600 leading-relaxed text-sm">بمجرد إتمام الإجراءات المالية، يصدر أمر صرف للمستودع (Delivery Note) ويتم تحميل الطبالي وتجهيزها للنقل.</p>
+                    </div>
+                </div>
+
+                <div class="left-timeline timeline-item">
+                    <div class="p-6 relative shadow-sm border bg-white border-gray-200 rounded-2xl hover:shadow-lg transition-shadow z-10">
+                        <div class="w-12 text-green-600 mb-4 bg-green-50 flex h-12 text-xl font-black rounded-xl items-center justify-center"><i class="fa-solid fa-check-double"></i></div>
+                        <h3 class="mb-2 text-gray-900 font-bold text-xl">الاستلام والتوريد للمصنع</h3>
+                        <p class="text-gray-600 leading-relaxed text-sm">وصول الشاحنات لمقر العميل مع جميع الأوراق الثبوتية وشهادات المطابقة (COA) الجاهزة للتفريغ في صوامع ومخازن المصنع.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer class="pb-10 pt-20 border-brand-600 border-t-8 bg-tech-gray">
+        <div class="px-4 mx-auto sm:px-6 max-w-7xl lg:px-8">
+            <div class="gap-12 lg:grid-cols-4 mb-16 grid grid-cols-1 md:grid-cols-2">
+                
+                <div class="lg:col-span-1">
+                    <div class="p-2 mb-6 inline-block bg-white rounded-lg">
+                        <img src="https://i.postimg.cc/BbQr2XLq/kymya-njd.jpg" alt="لوجو كيمياء نجد" class="w-auto h-12 object-contain">
+                    </div>
+                    <p class="text-gray-400 mb-6 leading-relaxed text-sm">
+                        المورد الرائد لخامات البلاستيك والبوليمرات في المملكة. نربط المصانع المحلية بأفضل المنتجات العالمية لتأمين سلاسل الإمداد.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="mb-6 text-white font-bold text-lg">الخامات الرئيسية</h4>
+                    <ul class="text-gray-400 space-y-3 text-sm">
+                        <li><a href="#" class="hover:text-brand-400 transition-colors">بولي إيثيلين عالي الكثافة (HDPE)</a></li>
+                        <li><a href="#" class="hover:text-brand-400 transition-colors">بولي إيثيلين خطي (LLDPE)</a></li>
+                        <li><a href="#" class="hover:text-brand-400 transition-colors">بولي إيثيلين منخفض الكثافة (LDPE)</a></li>
+                        <li><a href="#" class="hover:text-brand-400 transition-colors">خامات الحقن والنفخ (Injection/Blow)</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="mb-6 text-white font-bold text-lg">الروابط الإدارية</h4>
+                    <ul class="text-gray-400 space-y-3 text-sm">
+                        <li><a href="#" class="hover:text-brand-400 transition-colors">بوابة الموردين</a></li>
+                        <li><a href="#" class="hover:text-brand-400 transition-colors">سياسة المبيعات والشروط</a></li>
+                        <li><a href="#" class="hover:text-brand-400 transition-colors">شهادات الجودة والمطابقة</a></li>
+                        <li><a href="#" class="hover:text-brand-400 transition-colors">الأسئلة الشائعة (FAQ)</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="mb-6 text-white font-bold text-lg">بيانات المركز الرئيسي</h4>
+                    <ul class="text-gray-400 space-y-4 text-sm">
+                        <li class="gap-3 flex items-start">
+                            <i class="mt-1 text-brand-500 fa-solid fa-map-location-dot"></i>
+                            <span>المملكة العربية السعودية<br>الرياض</span>
+                        </li>
+                        <li class="gap-3 flex items-center">
+                            <i class="text-brand-500 fa-solid fa-headset"></i>
+                            <span dir="ltr" class="text-white font-bold text-base">+966 50 057 8565</span>
+                        </li>
+                        <li class="gap-3 flex items-center">
+                            <i class="text-brand-500 fa-solid fa-envelope"></i>
+                            <span>sales@najdchemicals.com</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+            
+            <div class="pt-8 text-center text-gray-500 justify-center flex items-center border-gray-800 flex-col border-t gap-4 text-xs">
+                <p>&copy; <span id="current-year"></span> شركة كيمياء نجد للصناعة. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="wizardModal" class="p-4 bg-gray-900/80 items-center justify-center flex transition-all fixed inset-0 opacity-0 z-[100] backdrop-blur-sm invisible duration-300">
+        <div class="overflow-hidden flex bg-white max-w-2xl rounded-2xl flex-col max-h-[90vh] shadow-2xl w-full">
+            
+            <div class="px-6 py-4 items-center bg-gray-50 border-gray-200 flex justify-between border-b">
+                <h3 class="text-gray-900 font-black text-xl">إنشاء طلب تسعير (RFQ)</h3>
+                <button onclick="closeWizard()" class="p-1 hover:text-red-500 text-gray-400 hover:bg-gray-200 transition-colors rounded-lg">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+
+            <div class="pb-4 px-8 pt-6">
+                <div class="items-center relative flex justify-between">
+                    <div class="bg-gray-200 w-full left-0 transform h-1 absolute -translate-y-1/2 z-0 rounded-full top-1/2"></div>
+                    <div id="progress-bar" class="w-0 bg-brand-600 transition-all right-0 transform h-1 absolute -translate-y-1/2 z-0 rounded-full duration-500 top-1/2"></div>
+                    
+                    <div class="w-10 step-active step-indicator border-4 items-center justify-center flex h-10 border-white font-bold shadow-sm z-10 text-sm rounded-full" id="indicator-1">1</div>
+                    <div class="w-10 step-inactive step-indicator border-4 items-center justify-center flex h-10 border-white font-bold shadow-sm z-10 text-sm rounded-full" id="indicator-2">2</div>
+                    <div class="w-10 step-inactive step-indicator border-4 items-center justify-center flex h-10 border-white font-bold shadow-sm z-10 text-sm rounded-full" id="indicator-3">3</div>
+                </div>
+                <div class="px-1 text-gray-500 justify-between flex mt-2 text-xs font-bold">
+                    <span>الخامة</span>
+                    <span>الشركة</span>
+                    <span>تأكيد</span>
+                </div>
+            </div>
+
+            <div class="p-6 bg-white flex-grow overflow-y-auto">
+                <form id="rfq-form" onsubmit="submitWizard(event)">
+                    
+                    <div id="step-1" class="active wizard-panel">
+                        <h4 class="mb-4 text-gray-900 border-gray-100 font-bold text-lg pb-2 border-b">تفاصيل الطلبية</h4>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="mb-2 text-gray-700 block font-bold text-sm">الخامة المطلوبة <span class="text-red-500">*</span></label>
+                                <select id="product_id_db" class="p-3 bg-gray-50 text-gray-700 w-full border border-gray-300 font-bold focus:ring-2 focus:ring-brand-500 rounded-lg focus:border-brand-500" required>
+                                    <option value="">-- اختر الخامة --</option>
+                                    <option value="HDPE 5502">HDPE 5502 - سابك</option>
+                                    <option value="LLDPE 218">LLDPE 218 - سابك</option>
+                                    <option value="HDPE TR 144">HDPE TR 144 - متعدد</option>
+                                    <option value="HDPE P6006">HDPE P6006 Pipe - سابك</option>
+                                    <option value="Other">أخرى (أرغب في الاستفسار)</option>
+                                </select>
+                            </div>
+                            <div class="gap-4 grid grid-cols-2">
+                                <div>
+                                    <label class="mb-2 text-gray-700 block font-bold text-sm">الكمية المقدرة <span class="text-red-500">*</span></label>
+                                    <input type="number" id="qty_amount_db" required min="1" class="p-3 focus:ring-brand-500 bg-white w-full border border-gray-300 focus:ring-2 rounded-lg" placeholder="مثال: 25">
+                                </div>
+                                <div>
+                                    <label class="mb-2 text-gray-700 block font-bold text-sm">الوحدة</label>
+                                    <select class="p-3 bg-gray-50 text-gray-600 w-full border border-gray-300 font-bold pointer-events-none rounded-lg">
+                                        <option value="ton">طن متري (MT)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-left mt-8">
+                            <button type="button" onclick="nextStep(1)" class="py-2.5 px-6 text-white font-bold bg-brand-600 shadow-md hover:bg-brand-700 rounded-lg">التالي <i class="fa-solid ms-2 fa-arrow-left"></i></button>
+                        </div>
+                    </div>
+
+                    <div id="step-2" class="wizard-panel">
+                        <h4 class="mb-4 text-gray-900 border-gray-100 font-bold text-lg pb-2 border-b">بيانات المصنع / الشركة</h4>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="mb-2 text-gray-700 block font-bold text-sm">الاسم التجاري للمصنع <span class="text-red-500">*</span></label>
+                                <input type="text" id="companyName_db_input" required class="p-3 focus:ring-brand-500 bg-white w-full border border-gray-300 focus:ring-2 rounded-lg" placeholder="اسم شركتك الرسمي">
+                            </div>
+                            <div class="gap-4 md:grid-cols-2 grid grid-cols-1">
+                                <div>
+                                    <label class="mb-2 text-gray-700 block font-bold text-sm">رقم جوال المشتريات <span class="text-red-500">*</span></label>
+                                    <input type="tel" id="customer_phone_record" dir="ltr" required class="p-3 focus:ring-brand-500 text-left bg-white w-full border border-gray-300 focus:ring-2 rounded-lg" placeholder="05x xxx xxxx">
+                                </div>
+                                <div>
+                                    <label class="mb-2 text-gray-700 block font-bold text-sm">المدينة (لمعرفة رسوم النقل)</label>
+                                    <input type="text" id="city_loc_db" class="p-3 focus:ring-brand-500 bg-white w-full border border-gray-300 focus:ring-2 rounded-lg" placeholder="مثال: الرياض، جدة">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="justify-between flex mt-8">
+                            <button type="button" onclick="prevStep(2)" class="py-2.5 px-6 text-gray-700 font-bold bg-gray-200 hover:bg-gray-300 rounded-lg"><i class="me-2 fa-solid fa-arrow-right"></i> السابق</button>
+                            <button type="button" onclick="nextStep(2)" class="py-2.5 px-6 text-white font-bold bg-brand-600 shadow-md hover:bg-brand-700 rounded-lg">التالي <i class="fa-solid ms-2 fa-arrow-left"></i></button>
+                        </div>
+                    </div>
+
+                    <div id="step-3" class="wizard-panel">
+                        <div class="text-center mb-6">
+                            <div class="w-16 mx-auto mb-4 items-center text-brand-600 bg-blue-50 flex h-16 text-3xl justify-center rounded-full">
+                                <i class="fa-solid fa-clipboard-check"></i>
+                            </div>
+                            <h4 class="text-gray-900 font-black text-lg">مراجعة الطلب</h4>
+                            <p class="text-gray-500 text-sm">يرجى التأكد من البيانات قبل إصدار الطلب للنظام.</p>
+                        </div>
+                        
+                        <div class="p-4 mb-6 space-y-3 bg-gray-50 border border-gray-200 text-sm rounded-xl">
+                            <div class="pb-2 justify-between flex border-b border-gray-200">
+                                <span class="text-gray-500 font-bold">الخامة:</span>
+                                <span class="text-gray-900 font-black" id="summary-product">-</span>
+                            </div>
+                            <div class="pb-2 justify-between flex border-b border-gray-200">
+                                <span class="text-gray-500 font-bold">الكمية:</span>
+                                <span class="text-gray-900 font-black"><span id="summary-qty">-</span> طن</span>
+                            </div>
+                            <div class="pb-2 justify-between flex border-b border-gray-200">
+                                <span class="text-gray-500 font-bold">المصنع:</span>
+                                <span class="text-gray-900 font-black" id="summary-company">-</span>
+                            </div>
+                            <div class="justify-between flex">
+                                <span class="text-gray-500 font-bold">التواصل:</span>
+                                <span class="text-gray-900 font-black" id="summary-phone" dir="ltr">-</span>
+                            </div>
+                        </div>
+
+                        <div class="justify-between flex mt-8">
+                            <button type="button" onclick="prevStep(3)" class="py-2.5 px-6 text-gray-700 font-bold bg-gray-200 hover:bg-gray-300 rounded-lg"><i class="me-2 fa-solid fa-arrow-right"></i> تعديل</button>
+                            <button type="submit" class="py-2.5 items-center px-8 text-white font-black bg-green-600 shadow-lg flex gap-2 shadow-green-500/30 hover:bg-green-700 rounded-lg">
+                                إرسال التعميد <i class="fa-solid fa-check"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="success-toast" class="px-6 py-4 text-white transform bg-gray-900 items-center transition-all fixed duration-500 left-1/2 flex -translate-x-1/2 shadow-2xl gap-4 opacity-0 pointer-events-none translate-y-10 bottom-6 z-[200] rounded-xl">
+        <div class="w-10 shadow-inner items-center text-white bg-green-500 flex h-10 text-xl justify-center rounded-full">
+            <i class="fa-solid fa-check"></i>
+        </div>
+        <div>
+            <h4 class="font-bold text-sm">تم استلام طلب التسعير بنجاح!</h4>
+            <p class="text-gray-300 text-xs">رقم الطلب المرجعي: <span class="font-mono text-brand-300">#REQ-8821</span></p>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
